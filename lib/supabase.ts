@@ -46,8 +46,10 @@ export interface StoreProduct {
   price: number;
   images: string[];
   featured: boolean;
+  limited?: boolean;
   active: boolean;
   created_at: string;
+  sizes: string[];
   variants: StoreVariant[];
 }
 
@@ -66,6 +68,9 @@ interface RawStoreProductRow {
   store_variants?: StoreVariant[] | null;
 }
 
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 let cachedClient: StoreClient | null = null;
 let clientFetchPromise: Promise<StoreClient | null> | null = null;
 
@@ -74,9 +79,6 @@ export async function fetchStoreClient(): Promise<StoreClient | null> {
   if (clientFetchPromise) return clientFetchPromise;
 
   if (!supabase) {
-    console.warn(
-      'Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.'
-    );
     return null;
   }
 
@@ -94,7 +96,6 @@ export async function fetchStoreClient(): Promise<StoreClient | null> {
       }
 
       if (!data) {
-        console.warn(`No client found for slug "${CLIENT_SLUG}".`);
         return null;
       }
 
@@ -128,18 +129,24 @@ function normalizeProductRow(row: RawStoreProductRow): StoreProduct {
     stock: Number(v.stock ?? 0),
   }));
 
+  const slug = String(row.slug || row.id);
+  const name = String(row.name || '');
+
   return {
     id: String(row.id),
     client_id: String(row.client_id),
-    name: String(row.name || ''),
-    slug: String(row.slug || row.id),
+    name,
+    slug,
     description: row.description ? String(row.description) : null,
     category: String(row.category || 'All'),
     price: Number(row.price) || 0,
     images: Array.isArray(row.images) ? row.images.filter(Boolean) : [],
     featured: Boolean(row.featured),
+    limited:
+      slug.includes('limited') || name.toLowerCase().includes('limited edition'),
     active: row.active ?? true,
     created_at: String(row.created_at || ''),
+    sizes: variants.map((v) => v.size),
     variants,
   };
 }
@@ -246,7 +253,10 @@ export async function createStoreOrder(payload: CreateOrderPayload): Promise<voi
       const itemRows = payload.items.map((item) => ({
         client_id: payload.client_id,
         order_id: orderId,
-        variant_id: item.variant_id,
+        variant_id:
+          item.variant_id && UUID_REGEX.test(item.variant_id)
+            ? item.variant_id
+            : null,
         product_name: item.product_name,
         size: item.size,
         qty: item.qty,
@@ -284,7 +294,6 @@ export async function subscribeNewsletter(
     });
 
     if (error) {
-      // Ignore duplicate email constraints (23505 = unique_violation)
       if (
         error.code === '23505' ||
         error.message?.toLowerCase().includes('duplicate')

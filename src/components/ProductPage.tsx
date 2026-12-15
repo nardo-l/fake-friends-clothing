@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
+import { formatPrice } from '../../lib/products';
 import {
   fetchStoreProductBySlug,
   StoreProduct,
@@ -144,7 +145,7 @@ export function ProductPage({
   };
 
   const moreToExplore = allProducts.filter((p) => p.id !== product.id);
-  const lineTotal = (product.price * quantity).toFixed(2);
+  const lineTotal = formatPrice(product.price * quantity);
   const isAddDisabled =
     allVariantsSoldOut ||
     (hasVariants && (!selectedVariant || selectedVariant.stock <= 0));
@@ -246,7 +247,7 @@ export function ProductPage({
             {product.name}
           </h1>
           <p className="mt-3 text-xl font-normal tabular-nums text-[#111111]">
-            ${product.price.toFixed(2)}
+            {formatPrice(product.price)}
           </p>
 
           {product.description && (
@@ -338,7 +339,7 @@ export function ProductPage({
               ? 'SOLD OUT'
               : addedFeedback
               ? 'ADDED TO BAG'
-              : `ADD TO BAG — $${lineTotal}`}
+              : `ADD TO BAG — ${lineTotal}`}
           </button>
 
           {/* Small grey dispatch note */}

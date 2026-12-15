@@ -42,7 +42,7 @@ export function HomePage({
   const [communityImgFailed, setCommunityImgFailed] = useState(false);
 
   const featuredProducts = products.filter((p) => p.featured);
-  const shopAllPreview = products.slice(0, 4);
+  const shopAllPreview = products;
 
   return (
     <div>

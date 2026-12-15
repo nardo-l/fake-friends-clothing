@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatPrice } from '../../lib/products';
 import type { StoreProduct, StoreVariant } from '../../lib/supabase';
 
 interface ProductCardProps {
@@ -25,6 +26,9 @@ export function ProductCard({
   const hasVariants = product.variants.length > 0;
   const allOutOfStock =
     hasVariants && product.variants.every((variant) => variant.stock <= 0);
+  const isLimited =
+    Boolean(product.limited) ||
+    product.slug === 'limited-edition-camo-tracksuit';
 
   const handleVariantAdd = () => {
     if (allOutOfStock) return;
@@ -56,6 +60,12 @@ export function ProductCard({
         aria-label={product.name}
         className="relative aspect-square w-full bg-[#F5F5F5] border border-neutral-200 overflow-hidden cursor-pointer focus-visible:outline-1 focus-visible:outline-[#111111]"
       >
+        {isLimited && (
+          <span className="absolute top-2.5 left-2.5 z-10 bg-[#111111] text-white px-2 py-1 text-[10px] font-medium uppercase tracking-[0.14em] leading-none">
+            LIMITED
+          </span>
+        )}
+
         {!imgFailed && primaryImage ? (
           <img
             src={primaryImage}
@@ -85,7 +95,7 @@ export function ProductCard({
         </button>
 
         <p className="mt-1 text-sm text-neutral-600 tabular-nums">
-          ${product.price.toFixed(2)}
+          {formatPrice(product.price)}
         </p>
 
         {/* Variants -> SELECT SIZE dropdown + ADD; No variants -> ADD TO BAG */}

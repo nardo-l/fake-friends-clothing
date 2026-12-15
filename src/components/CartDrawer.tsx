@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, MessageCircle, Minus, Plus, Trash2, X } from 'lucide-react';
+import { formatPrice } from '../../lib/products';
 import { createStoreOrder, StoreClient } from '../../lib/supabase';
 import { CartItem } from '../types/store';
 
@@ -78,9 +79,9 @@ export function CartDrawer({
   const buildWhatsappMessage = (nameVal: string, phoneVal: string, addressVal: string) => {
     const lines = items.map((item) => {
       const sizePart = item.variant ? ` (Size: ${item.variant.size})` : '';
-      return `• ${item.quantity}x ${item.product.name}${sizePart} — $${(
+      return `• ${item.quantity}x ${item.product.name}${sizePart} — ${formatPrice(
         item.product.price * item.quantity
-      ).toFixed(2)} USD`;
+      )} USD`;
     });
 
     const parts = [
@@ -88,7 +89,7 @@ export function CartDrawer({
       '',
       ...lines,
       '',
-      `Total: $${subtotal.toFixed(2)} USD`,
+      `Total: ${formatPrice(subtotal)} USD`,
       `Phone: ${phoneVal}`,
     ];
 
@@ -99,7 +100,9 @@ export function CartDrawer({
     return parts.join('\n');
   };
 
-  const whatsappNumber = (client?.whatsapp || '').replace(/[^0-9]/g, '');
+  const whatsappNumber = (
+    client?.whatsapp || '263770000000'
+  ).replace(/[^0-9]/g, '');
 
   const handleCheckoutSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -299,7 +302,7 @@ export function CartDrawer({
                       </div>
 
                       <span className="text-sm tabular-nums text-[#111111]">
-                        ${(item.product.price * item.quantity).toFixed(2)}
+                        {formatPrice(item.product.price * item.quantity)}
                       </span>
                     </div>
                   </div>
@@ -387,7 +390,7 @@ export function CartDrawer({
                 SUBTOTAL
               </span>
               <span className="text-lg tabular-nums text-[#111111]">
-                ${subtotal.toFixed(2)}
+                {formatPrice(subtotal)}
               </span>
             </div>
 

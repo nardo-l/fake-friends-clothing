@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { PRODUCTS } from '../lib/products';
 import {
   fetchStoreClient,
   fetchStoreProducts,
@@ -73,13 +74,13 @@ export default function App() {
         if (fetchedClient?.id) {
           const fetchedProducts = await fetchStoreProducts(fetchedClient.id);
           if (!active) return;
-          setProducts(fetchedProducts);
+          setProducts(fetchedProducts.length > 0 ? fetchedProducts : PRODUCTS);
         } else {
-          setProducts([]);
+          setProducts(PRODUCTS);
         }
       } catch (err) {
         console.error('Failed to initialize storefront:', err);
-        if (active) setProducts([]);
+        if (active) setProducts(PRODUCTS);
       } finally {
         if (active) setIsLoading(false);
       }
