@@ -1,11 +1,12 @@
 import { useState } from 'react';
+import { COPY } from '../../lib/copy';
 import type { StoreProduct, StoreVariant } from '../../lib/supabase';
 import { AppPage } from '../types/store';
 import { HeroBanner } from './HeroBanner';
 import { ProductCard } from './ProductCard';
 
 const COMMUNITY_BANNER_URL =
-  '/src/assets/images/community_banner_1796895322793.jpg';
+  'https://nttbyorabgncamgvllhm.supabase.co/storage/v1/object/public/product-images/community_banner_crop.jpg';
 
 interface HomePageProps {
   products: StoreProduct[];
@@ -49,18 +50,18 @@ export function HomePage({
       {/* 1. Full-width video hero */}
       <HeroBanner onShopNow={() => onNavigate({ view: 'shop', category: 'All' })} />
 
-      {/* 2. Featured section: big heading + underlined VIEW ALL + 2-column grid */}
+      {/* 2. Featured section: "Selling fast" + underlined VIEW ALL + 2-column grid */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div className="flex items-baseline justify-between gap-4 pb-6 border-b border-neutral-200">
           <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[#111111]">
-            Featured
+            {COPY.home.featuredHeading}
           </h2>
           <button
             type="button"
             onClick={() => onNavigate({ view: 'shop', category: 'All' })}
             className="text-[11px] uppercase tracking-[0.14em] text-[#111111] underline underline-offset-4 hover:opacity-60 transition-opacity cursor-pointer whitespace-nowrap"
           >
-            VIEW ALL
+            {COPY.home.viewAll}
           </button>
         </div>
 
@@ -68,9 +69,7 @@ export function HomePage({
           <ProductGridSkeleton count={4} />
         ) : featuredProducts.length === 0 ? (
           <div className="py-12 border-b border-neutral-200 text-center">
-            <p className="text-sm text-neutral-500">
-              No featured pieces are currently available.
-            </p>
+            <p className="text-sm text-neutral-500">{COPY.home.noFeatured}</p>
           </div>
         ) : (
           <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-8">
@@ -89,36 +88,40 @@ export function HomePage({
       {/* 3. Full-width image banner ("THE COMMUNITY") */}
       <section
         aria-label="The Community"
-        className="relative w-full h-[58vh] min-h-[420px] max-h-[680px] bg-[#111111] overflow-hidden border-y border-neutral-200"
+        className="relative w-full aspect-[720/440] md:aspect-auto md:h-[42vw] md:min-h-[360px] md:max-h-[520px] bg-[#111111] overflow-hidden border-y border-neutral-200"
       >
         {!communityImgFailed ? (
           <img
             src={COMMUNITY_BANNER_URL}
-            alt="Fake Friends community in Harare"
+            alt={COPY.home.communityImageAlt}
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setCommunityImgFailed(true)}
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            className="absolute inset-0 w-full h-full object-cover object-[center_35%]"
           />
         ) : (
           <div aria-hidden="true" className="absolute inset-0 bg-[#111111]" />
         )}
 
-        <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
+        <div aria-hidden="true" className="absolute inset-0 bg-black/25" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"
+        />
 
-        <div className="relative z-10 max-w-6xl mx-auto h-full px-4 sm:px-6 flex flex-col items-start justify-end pb-12 sm:pb-16">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-neutral-200 mb-2">
-            THE COMMUNITY
+        <div className="relative z-10 max-w-6xl mx-auto h-full p-4 sm:p-6 flex flex-col items-start justify-end">
+          <p className="text-[12px] uppercase tracking-[0.16em] text-neutral-200 mb-1.5">
+            {COPY.home.communityEyebrow}
           </p>
-          <h2 className="text-4xl sm:text-6xl font-normal tracking-[-0.03em] leading-[1.02] text-white max-w-xl">
-            Built across Harare and Johannesburg.
+          <h2 className="text-[clamp(22px,6vw,40px)] font-normal tracking-[-0.03em] leading-[1.05] text-white max-w-lg">
+            {COPY.home.communityHeading}
           </h2>
           <button
             type="button"
             onClick={() => onNavigate({ view: 'community' })}
-            className="mt-6 min-h-[44px] px-7 py-3 bg-white text-[#111111] border border-white text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-neutral-100 transition-colors cursor-pointer whitespace-nowrap"
+            className="mt-4 h-[44px] px-5 bg-white text-[#111111] border border-white text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-neutral-100 transition-colors cursor-pointer whitespace-nowrap"
           >
-            VIEW COMMUNITY
+            {COPY.home.communityCta}
           </button>
         </div>
       </section>
@@ -127,14 +130,14 @@ export function HomePage({
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div className="flex items-baseline justify-between gap-4 pb-6 border-b border-neutral-200">
           <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[#111111]">
-            Shop all
+            {COPY.home.shopAllHeading}
           </h2>
           <button
             type="button"
             onClick={() => onNavigate({ view: 'shop', category: 'All' })}
             className="text-[11px] uppercase tracking-[0.14em] text-[#111111] underline underline-offset-4 hover:opacity-60 transition-opacity cursor-pointer whitespace-nowrap"
           >
-            VIEW ALL
+            {COPY.home.viewAll}
           </button>
         </div>
 
@@ -142,9 +145,7 @@ export function HomePage({
           <ProductGridSkeleton count={4} />
         ) : shopAllPreview.length === 0 ? (
           <div className="py-12 text-center">
-            <p className="text-sm text-neutral-500">
-              No products are currently in stock. Check back soon for the next drop.
-            </p>
+            <p className="text-sm text-neutral-500">{COPY.home.noProducts}</p>
           </div>
         ) : (
           <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-8">

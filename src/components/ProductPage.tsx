@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
+import { COPY } from '../../lib/copy';
 import { formatPrice } from '../../lib/products';
 import {
   fetchStoreProductBySlug,
@@ -98,17 +99,17 @@ export function ProductPage({
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-24 text-center">
         <h1 className="text-3xl font-normal tracking-[-0.03em] text-[#111111]">
-          Product not found
+          {COPY.product.notFoundTitle}
         </h1>
         <p className="mt-2 text-sm text-neutral-500">
-          This piece may have sold out or been removed from the current drop.
+          {COPY.product.notFoundBody}
         </p>
         <button
           type="button"
           onClick={() => onNavigate({ view: 'shop', category: 'All' })}
           className="mt-6 min-h-[44px] px-7 bg-[#111111] text-white text-[11px] uppercase tracking-[0.14em] cursor-pointer"
         >
-          RETURN TO SHOP
+          {COPY.product.returnToShop}
         </button>
       </div>
     );
@@ -121,6 +122,13 @@ export function ProductPage({
     hasVariants && product.variants.every((v) => v.stock <= 0);
   const selectedVariant =
     product.variants.find((v) => v.id === selectedVariantId) || null;
+  const isLimited =
+    Boolean(product.limited) ||
+    product.slug === 'limited-edition-camo-tracksuit';
+  const showLowStock =
+    selectedVariant &&
+    selectedVariant.stock > 0 &&
+    selectedVariant.stock <= 3;
 
   const prevSlide = () => {
     if (totalSlides <= 1) return;
@@ -159,7 +167,7 @@ export function ProductPage({
           onClick={() => onNavigate({ view: 'shop', category: 'All' })}
           className="hover:text-[#111111] underline underline-offset-4 cursor-pointer"
         >
-          Shop all
+          {COPY.home.shopAllHeading}
         </button>
         <span aria-hidden="true">/</span>
         <button
@@ -256,16 +264,22 @@ export function ProductPage({
             </p>
           )}
 
+          {isLimited && (
+            <p className="mt-3 text-sm text-[#111111]">
+              {COPY.product.limitedNote}
+            </p>
+          )}
+
           {/* Variant Size Buttons */}
           {hasVariants && (
             <div className="mt-7 pt-6 border-t border-neutral-200">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[11px] uppercase tracking-[0.14em] text-[#111111]">
-                  SELECT SIZE
+                  {COPY.product.selectSizeLabel}
                 </span>
                 <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500">
                   {allVariantsSoldOut
-                    ? 'SOLD OUT'
+                    ? COPY.product.soldOutLabel
                     : selectedVariant
                     ? `SIZE ${selectedVariant.size}`
                     : ''}
@@ -295,6 +309,12 @@ export function ProductPage({
                   );
                 })}
               </div>
+
+              {showLowStock && (
+                <p className="mt-2 text-xs text-[#111111]">
+                  {COPY.product.onlyLeft(selectedVariant.stock)}
+                </p>
+              )}
             </div>
           )}
 
@@ -336,15 +356,15 @@ export function ProductPage({
             className="mt-6 w-full min-h-[48px] px-6 bg-[#111111] text-white text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-neutral-800 transition-colors cursor-pointer disabled:bg-neutral-200 disabled:text-neutral-500 disabled:cursor-not-allowed"
           >
             {allVariantsSoldOut
-              ? 'SOLD OUT'
+              ? COPY.product.soldOutLabel
               : addedFeedback
-              ? 'ADDED TO BAG'
-              : `ADD TO BAG — ${lineTotal}`}
+              ? COPY.product.addedToBagButton
+              : `${COPY.product.addToBagButton} — ${lineTotal}`}
           </button>
 
           {/* Small grey dispatch note */}
           <p className="mt-3 text-xs text-neutral-500">
-            Ships in 1–3 business days from Harare &amp; Johannesburg. Checkout finalized via WhatsApp.
+            {COPY.product.dispatchNote}
           </p>
 
           {/* Accordions */}
@@ -356,7 +376,7 @@ export function ProductPage({
                 aria-expanded={openAccordion === 'size'}
                 className="w-full min-h-[48px] py-3.5 flex items-center justify-between text-left text-[11px] uppercase tracking-[0.14em] text-[#111111] cursor-pointer"
               >
-                <span>SIZE &amp; FIT</span>
+                <span>{COPY.product.accordions.sizeTitle}</span>
                 {openAccordion === 'size' ? (
                   <Minus className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
                 ) : (
@@ -365,8 +385,7 @@ export function ProductPage({
               </button>
               {openAccordion === 'size' && (
                 <div className="pb-4 text-sm text-neutral-600 leading-relaxed">
-                  Relaxed streetwear proportion. Take your standard size for an
-                  oversized silhouette or size down for a closer fit.
+                  {COPY.product.accordions.sizeBody}
                 </div>
               )}
             </div>
@@ -378,7 +397,7 @@ export function ProductPage({
                 aria-expanded={openAccordion === 'shipping'}
                 className="w-full min-h-[48px] py-3.5 flex items-center justify-between text-left text-[11px] uppercase tracking-[0.14em] text-[#111111] cursor-pointer"
               >
-                <span>SHIPPING &amp; RETURNS</span>
+                <span>{COPY.product.accordions.shippingTitle}</span>
                 {openAccordion === 'shipping' ? (
                   <Minus className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
                 ) : (
@@ -387,9 +406,7 @@ export function ProductPage({
               </button>
               {openAccordion === 'shipping' && (
                 <div className="pb-4 text-sm text-neutral-600 leading-relaxed">
-                  Orders dispatch within 1–3 business days across Harare, Bulawayo,
-                  Johannesburg, and Cape Town. Unworn items with tags attached may be
-                  exchanged within 14 days of delivery.
+                  {COPY.product.accordions.shippingBody}
                 </div>
               )}
             </div>
@@ -401,7 +418,7 @@ export function ProductPage({
                 aria-expanded={openAccordion === 'help'}
                 className="w-full min-h-[48px] py-3.5 flex items-center justify-between text-left text-[11px] uppercase tracking-[0.14em] text-[#111111] cursor-pointer"
               >
-                <span>NEED HELP?</span>
+                <span>{COPY.product.accordions.helpTitle}</span>
                 {openAccordion === 'help' ? (
                   <Minus className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
                 ) : (
@@ -410,11 +427,11 @@ export function ProductPage({
               </button>
               {openAccordion === 'help' && (
                 <div className="pb-4 text-sm text-neutral-600 leading-relaxed">
-                  Message us directly via WhatsApp checkout or email{' '}
+                  {COPY.product.accordions.helpBodyPrefix}
                   <span className="text-[#111111] underline underline-offset-4">
-                    support@fakefriends.co.zw
-                  </span>{' '}
-                  for sizing advice and regional courier updates.
+                    {COPY.brand.supportEmail}
+                  </span>
+                  {COPY.product.accordions.helpBodySuffix}
                 </div>
               )}
             </div>
@@ -427,14 +444,14 @@ export function ProductPage({
         <section className="mt-20 pt-12 border-t border-neutral-200">
           <div className="flex items-baseline justify-between gap-4 pb-6 border-b border-neutral-200">
             <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[#111111]">
-              More to explore
+              {COPY.product.moreToExplore}
             </h2>
             <button
               type="button"
               onClick={() => onNavigate({ view: 'shop', category: 'All' })}
               className="text-[11px] uppercase tracking-[0.14em] text-[#111111] underline underline-offset-4 hover:opacity-60 cursor-pointer"
             >
-              VIEW ALL
+              {COPY.home.viewAll}
             </button>
           </div>
 

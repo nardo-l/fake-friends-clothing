@@ -1,12 +1,7 @@
-export function AnnouncementBar() {
-  const items = [
-    'SHIP IN 1–3 BUSINESS DAYS',
-    'KEEP GOING.',
-    'SUPPORT@FAKEFRIENDS.CO.ZW',
-    'HARARE & JOHANNESBURG',
-  ];
+import { COPY } from '../../lib/copy';
 
-  const strip = items.map((text, idx) => (
+export function AnnouncementBar() {
+  const strip = COPY.announcementBar.map((text, idx) => (
     <span key={idx} className="inline-flex items-center">
       <span>{text}</span>
       <span aria-hidden="true" className="mx-4 text-[10px]">

@@ -8,7 +8,7 @@ export type AppPage =
   | { view: 'product'; slug: string }
   | { view: 'community' }
   | { view: 'about' }
-  | { view: 'support'; section?: 'track' | 'returns' | 'contact' };
+  | { view: 'support'; section?: 'whatsapp' | 'returns' | 'contact' };
 
 export interface CartItem {
   product: StoreProduct;

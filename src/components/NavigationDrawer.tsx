@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { COPY } from '../../lib/copy';
 import { AppPage } from '../types/store';
 
 interface NavigationDrawerProps {
@@ -61,7 +62,7 @@ export function NavigationDrawer({
           <div className="px-5 py-6 space-y-6">
             <div>
               <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-400 mb-3">
-                Explore
+                {COPY.footer.exploreHeading}
               </p>
               <ul className="space-y-1">
                 <li>
@@ -79,7 +80,7 @@ export function NavigationDrawer({
                     onClick={() => go({ view: 'shop', category: 'All' })}
                     className="w-full text-left py-2 text-lg font-normal tracking-[-0.02em] text-[#111111] hover:underline underline-offset-4 cursor-pointer"
                   >
-                    Shop all
+                    {COPY.footer.exploreLinks.shopAll}
                   </button>
                 </li>
                 <li>
@@ -97,7 +98,7 @@ export function NavigationDrawer({
                     onClick={() => go({ view: 'about' })}
                     className="w-full text-left py-2 text-lg font-normal tracking-[-0.02em] text-[#111111] hover:underline underline-offset-4 cursor-pointer"
                   >
-                    About us
+                    {COPY.footer.exploreLinks.aboutUs}
                   </button>
                 </li>
               </ul>
@@ -126,16 +127,18 @@ export function NavigationDrawer({
 
             <div className="pt-5 border-t border-neutral-200">
               <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-400 mb-3">
-                Support
+                {COPY.footer.supportHeading}
               </p>
               <ul className="space-y-2 text-sm text-[#111111]">
                 <li>
                   <button
                     type="button"
-                    onClick={() => go({ view: 'support', section: 'track' })}
+                    onClick={() =>
+                      go({ view: 'support', section: 'whatsapp' })
+                    }
                     className="hover:underline underline-offset-4 py-0.5 cursor-pointer"
                   >
-                    Track an order
+                    {COPY.footer.supportLinks.orderWhatsapp}
                   </button>
                 </li>
                 <li>
@@ -144,7 +147,7 @@ export function NavigationDrawer({
                     onClick={() => go({ view: 'support', section: 'returns' })}
                     className="hover:underline underline-offset-4 py-0.5 cursor-pointer"
                   >
-                    Returns
+                    {COPY.footer.supportLinks.returns}
                   </button>
                 </li>
                 <li>
@@ -153,7 +156,7 @@ export function NavigationDrawer({
                     onClick={() => go({ view: 'support', section: 'contact' })}
                     className="hover:underline underline-offset-4 py-0.5 cursor-pointer"
                   >
-                    Contact
+                    {COPY.footer.supportLinks.contact}
                   </button>
                 </li>
               </ul>
@@ -162,7 +165,7 @@ export function NavigationDrawer({
         </div>
 
         <div className="px-5 py-4 border-t border-neutral-200 text-[11px] uppercase tracking-[0.14em] text-neutral-500">
-          Harare &middot; Johannesburg
+          {COPY.brand.locationsLine}
         </div>
       </nav>
     </div>

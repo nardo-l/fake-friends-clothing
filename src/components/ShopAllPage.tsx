@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { COPY } from '../../lib/copy';
 import type { StoreProduct, StoreVariant } from '../../lib/supabase';
 import { AppPage, SortOption } from '../types/store';
 import { ProductCard } from './ProductCard';
@@ -66,7 +67,8 @@ export function ShopAllPage({
     }
   }, [filteredProducts, sortBy]);
 
-  const pageTitle = activeCategory === 'All' ? 'Shop all' : activeCategory;
+  const pageTitle =
+    activeCategory === 'All' ? COPY.shopAll.heading : activeCategory;
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
@@ -76,8 +78,7 @@ export function ShopAllPage({
           {pageTitle}
         </h1>
         <p className="mt-3 text-sm sm:text-base text-neutral-500 leading-relaxed">
-          Heavyweight fleece tracksuits, boxy hoodies, duck canvas outerwear, raw
-          selvedge denim, and headwear cut in small batches.
+          {COPY.shopAll.description}
         </p>
       </div>
 
@@ -119,7 +120,7 @@ export function ShopAllPage({
             htmlFor="shop-sort-by"
             className="text-[11px] uppercase tracking-[0.14em] text-neutral-500"
           >
-            SORT BY
+            {COPY.shopAll.sortByLabel}
           </label>
           <select
             id="shop-sort-by"
@@ -150,10 +151,10 @@ export function ShopAllPage({
       ) : sortedProducts.length === 0 ? (
         <div className="py-20 text-center">
           <p className="text-lg font-normal text-[#111111]">
-            No pieces available right now.
+            {COPY.shopAll.emptyTitle}
           </p>
           <p className="mt-2 text-sm text-neutral-500">
-            New seasonal capsules drop soon. Follow us for restock updates.
+            {COPY.shopAll.emptyBody}
           </p>
           {activeCategory !== 'All' && (
             <button
@@ -161,7 +162,7 @@ export function ShopAllPage({
               onClick={() => onNavigate({ view: 'shop', category: 'All' })}
               className="mt-5 min-h-[44px] px-6 bg-[#111111] text-white text-[11px] uppercase tracking-[0.14em] cursor-pointer"
             >
-              VIEW ALL PIECES
+              {COPY.shopAll.viewAllBtn}
             </button>
           )}
         </div>

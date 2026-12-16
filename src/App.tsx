@@ -245,7 +245,7 @@ export default function App() {
           setProfile({ name, phone, address })
         }
         onClose={() => setIsAccountOpen(false)}
-        onOpenSupport={() => navigate({ view: 'support', section: 'track' })}
+        onOpenSupport={() => navigate({ view: 'support', section: 'whatsapp' })}
       />
 
       <CartDrawer

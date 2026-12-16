@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { COPY } from '../../lib/copy';
 
 const HERO_VIDEO_URL =
   'https://nttbyorabgncamgvllhm.supabase.co/storage/v1/object/public/site-media/fake-friends-banner.mp4';
@@ -60,13 +61,13 @@ export function HeroBanner({ onShopNow }: HeroBannerProps) {
       {/* Centered white title + white rectangular SHOP NOW button */}
       <div className="relative z-10 h-full px-4 sm:px-6 flex flex-col items-center justify-center text-center">
         <p className="text-[11px] uppercase tracking-[0.18em] text-neutral-200 mb-2 sm:mb-3">
-          Season 01 &middot; Harare &amp; Johannesburg
+          {COPY.hero.eyebrow}
         </p>
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-normal tracking-[-0.03em] leading-[1.02] text-white text-balance">
-          Fake Friends
+          {COPY.hero.title}
         </h1>
         <p className="mt-2 sm:mt-3 text-sm sm:text-base text-neutral-200 tracking-[-0.01em]">
-          Next coming big thing.
+          {COPY.hero.subtitle}
         </p>
 
         <button
@@ -74,7 +75,7 @@ export function HeroBanner({ onShopNow }: HeroBannerProps) {
           onClick={onShopNow}
           className="mt-5 sm:mt-7 min-h-[44px] px-8 py-3 bg-white text-[#111111] border border-white text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-neutral-100 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
-          SHOP NOW
+          {COPY.hero.cta}
         </button>
       </div>
     </section>

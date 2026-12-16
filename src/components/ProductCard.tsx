@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { COPY } from '../../lib/copy';
 import { formatPrice } from '../../lib/products';
 import type { StoreProduct, StoreVariant } from '../../lib/supabase';
 
@@ -29,6 +30,13 @@ export function ProductCard({
   const isLimited =
     Boolean(product.limited) ||
     product.slug === 'limited-edition-camo-tracksuit';
+  const selectedVariant = product.variants.find(
+    (v) => v.id === selectedVariantId
+  );
+  const showLowStock =
+    selectedVariant &&
+    selectedVariant.stock > 0 &&
+    selectedVariant.stock <= 3;
 
   const handleVariantAdd = () => {
     if (allOutOfStock) return;
@@ -60,11 +68,15 @@ export function ProductCard({
         aria-label={product.name}
         className="relative aspect-square w-full bg-[#F5F5F5] border border-neutral-200 overflow-hidden cursor-pointer focus-visible:outline-1 focus-visible:outline-[#111111]"
       >
-        {isLimited && (
+        {allOutOfStock ? (
           <span className="absolute top-2.5 left-2.5 z-10 bg-[#111111] text-white px-2 py-1 text-[10px] font-medium uppercase tracking-[0.14em] leading-none">
-            LIMITED
+            {COPY.product.soldOutLabel}
           </span>
-        )}
+        ) : isLimited ? (
+          <span className="absolute top-2.5 left-2.5 z-10 bg-[#111111] text-white px-2 py-1 text-[10px] font-medium uppercase tracking-[0.14em] leading-none">
+            {COPY.product.limitedLabel}
+          </span>
+        ) : null}
 
         {!imgFailed && primaryImage ? (
           <img
@@ -100,50 +112,62 @@ export function ProductCard({
 
         {/* Variants -> SELECT SIZE dropdown + ADD; No variants -> ADD TO BAG */}
         {hasVariants ? (
-          <div className="mt-3 grid grid-cols-12 gap-2">
-            <select
-              aria-label={`Select size for ${product.name}`}
-              value={selectedVariantId}
-              disabled={allOutOfStock}
-              onChange={(e) => {
-                setSelectedVariantId(e.target.value);
-                setSizePrompt(false);
-              }}
-              className={`col-span-7 min-h-[42px] px-2.5 bg-white border text-[11px] uppercase tracking-[0.1em] text-[#111111] focus:outline-none focus:border-[#111111] cursor-pointer disabled:bg-neutral-100 disabled:text-neutral-400 disabled:cursor-not-allowed ${
-                sizePrompt ? 'border-[#111111]' : 'border-neutral-300'
-              }`}
-            >
-              <option value="">
-                {allOutOfStock
-                  ? 'SOLD OUT'
-                  : sizePrompt
-                  ? 'CHOOSE SIZE'
-                  : 'SELECT SIZE'}
-              </option>
-              {product.variants.map((variant) => {
-                const soldOut = variant.stock <= 0;
-                return (
-                  <option
-                    key={variant.id}
-                    value={variant.id}
-                    disabled={soldOut}
-                  >
-                    {soldOut
-                      ? `${variant.size} — Sold out`
-                      : variant.size}
-                  </option>
-                );
-              })}
-            </select>
+          <div className="mt-3">
+            <div className="grid grid-cols-12 gap-2">
+              <select
+                aria-label={`Select size for ${product.name}`}
+                value={selectedVariantId}
+                disabled={allOutOfStock}
+                onChange={(e) => {
+                  setSelectedVariantId(e.target.value);
+                  setSizePrompt(false);
+                }}
+                className={`col-span-7 min-h-[42px] px-2.5 bg-white border text-[11px] uppercase tracking-[0.1em] text-[#111111] focus:outline-none focus:border-[#111111] cursor-pointer disabled:bg-neutral-100 disabled:text-neutral-400 disabled:cursor-not-allowed ${
+                  sizePrompt ? 'border-[#111111]' : 'border-neutral-300'
+                }`}
+              >
+                <option value="">
+                  {allOutOfStock
+                    ? COPY.product.soldOutLabel
+                    : sizePrompt
+                    ? COPY.product.selectSizePrompt
+                    : COPY.product.selectSizeLabel}
+                </option>
+                {product.variants.map((variant) => {
+                  const soldOut = variant.stock <= 0;
+                  return (
+                    <option
+                      key={variant.id}
+                      value={variant.id}
+                      disabled={soldOut}
+                    >
+                      {soldOut
+                        ? COPY.product.soldOutOption(variant.size)
+                        : variant.size}
+                    </option>
+                  );
+                })}
+              </select>
 
-            <button
-              type="button"
-              disabled={allOutOfStock}
-              onClick={handleVariantAdd}
-              className="col-span-5 min-h-[42px] px-2 bg-[#111111] text-white text-[11px] font-medium uppercase tracking-[0.14em] hover:bg-neutral-800 transition-colors cursor-pointer disabled:bg-neutral-200 disabled:text-neutral-500 disabled:cursor-not-allowed"
-            >
-              {allOutOfStock ? 'SOLD OUT' : justAdded ? 'ADDED' : 'ADD'}
-            </button>
+              <button
+                type="button"
+                disabled={allOutOfStock}
+                onClick={handleVariantAdd}
+                className="col-span-5 min-h-[42px] px-2 bg-[#111111] text-white text-[11px] font-medium uppercase tracking-[0.14em] hover:bg-neutral-800 transition-colors cursor-pointer disabled:bg-neutral-200 disabled:text-neutral-500 disabled:cursor-not-allowed"
+              >
+                {allOutOfStock
+                  ? COPY.product.soldOutLabel
+                  : justAdded
+                  ? COPY.product.addedButton
+                  : COPY.product.addButton}
+              </button>
+            </div>
+
+            {showLowStock && (
+              <p className="mt-1.5 text-[11px] text-[#111111]">
+                {COPY.product.onlyLeft(selectedVariant.stock)}
+              </p>
+            )}
           </div>
         ) : (
           <button
@@ -151,7 +175,9 @@ export function ProductCard({
             onClick={handleAccessoryAdd}
             className="mt-3 w-full min-h-[42px] px-3 bg-[#111111] text-white text-[11px] font-medium uppercase tracking-[0.14em] hover:bg-neutral-800 transition-colors cursor-pointer"
           >
-            {justAdded ? 'ADDED TO BAG' : 'ADD TO BAG'}
+            {justAdded
+              ? COPY.product.addedToBagButton
+              : COPY.product.addToBagButton}
           </button>
         )}
       </div>

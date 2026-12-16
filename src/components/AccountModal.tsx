@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { COPY } from '../../lib/copy';
 
 interface AccountModalProps {
   isOpen: boolean;
@@ -67,7 +68,7 @@ export function AccountModal({
             id="account-modal-title"
             className="text-xl font-normal tracking-[-0.02em] text-[#111111]"
           >
-            Customer details
+            {COPY.account.title}
           </h2>
           <button
             type="button"
@@ -80,7 +81,7 @@ export function AccountModal({
         </div>
 
         <p className="mt-4 text-sm text-neutral-600 leading-relaxed">
-          Save your name, phone number, and delivery address to pre-fill your WhatsApp bag checkout.
+          {COPY.account.description}
         </p>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
@@ -89,14 +90,14 @@ export function AccountModal({
               htmlFor="profile-name"
               className="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5"
             >
-              Full Name
+              {COPY.account.nameLabel}
             </label>
             <input
               id="profile-name"
               type="text"
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
-              placeholder="e.g. Tawanda Moyo"
+              placeholder={COPY.account.namePlaceholder}
               className="w-full min-h-[44px] px-3 bg-white border border-neutral-300 text-sm text-[#111111] placeholder:text-neutral-400 focus:outline-none focus:border-[#111111]"
             />
           </div>
@@ -106,14 +107,14 @@ export function AccountModal({
               htmlFor="profile-phone"
               className="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5"
             >
-              Phone Number
+              {COPY.account.phoneLabel}
             </label>
             <input
               id="profile-phone"
               type="tel"
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
-              placeholder="+263 77 000 0000"
+              placeholder={COPY.account.phonePlaceholder}
               className="w-full min-h-[44px] px-3 bg-white border border-neutral-300 text-sm text-[#111111] placeholder:text-neutral-400 focus:outline-none focus:border-[#111111]"
             />
           </div>
@@ -123,14 +124,14 @@ export function AccountModal({
               htmlFor="profile-address"
               className="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5"
             >
-              Delivery Address (Optional)
+              {COPY.account.addressLabel}
             </label>
             <input
               id="profile-address"
               type="text"
               value={addressInput}
               onChange={(e) => setAddressInput(e.target.value)}
-              placeholder="Street, suburb, or city"
+              placeholder={COPY.account.addressPlaceholder}
               className="w-full min-h-[44px] px-3 bg-white border border-neutral-300 text-sm text-[#111111] placeholder:text-neutral-400 focus:outline-none focus:border-[#111111]"
             />
           </div>
@@ -139,12 +140,12 @@ export function AccountModal({
             type="submit"
             className="w-full min-h-[46px] bg-[#111111] text-white text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-neutral-800 transition-colors cursor-pointer"
           >
-            {saved ? 'SAVED' : 'SAVE DETAILS'}
+            {saved ? COPY.account.savedButton : COPY.account.saveButton}
           </button>
         </form>
 
         <div className="mt-5 pt-4 border-t border-neutral-200 flex items-center justify-between text-xs text-neutral-500">
-          <span>Already placed an order?</span>
+          <span>{COPY.account.supportPrompt}</span>
           <button
             type="button"
             onClick={() => {
@@ -153,7 +154,7 @@ export function AccountModal({
             }}
             className="text-[#111111] underline underline-offset-4 cursor-pointer"
           >
-            Track via WhatsApp
+            {COPY.account.supportLink}
           </button>
         </div>
       </div>

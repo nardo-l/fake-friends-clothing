@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { COPY } from '../../lib/copy';
 import { subscribeNewsletter } from '../../lib/supabase';
 import { AppPage } from '../types/store';
 
@@ -38,24 +39,24 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
     <footer className="bg-[#111111] text-white border-t border-neutral-800">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          {/* Wordmark */}
+          {/* Wordmark + Tagline */}
           <div className="md:col-span-4">
             <button
               type="button"
               onClick={() => onNavigate({ view: 'home' })}
               className="text-base font-medium uppercase tracking-[0.22em] text-white cursor-pointer"
             >
-              FAKE FRIENDS
+              {COPY.brand.name}
             </button>
             <p className="mt-3 text-sm text-neutral-400">
-              Harare, Zimbabwe &middot; Johannesburg, South Africa
+              {COPY.footer.tagline}
             </p>
           </div>
 
           {/* EXPLORE */}
           <div className="md:col-span-2">
             <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-400 mb-4">
-              EXPLORE
+              {COPY.footer.exploreHeading}
             </p>
             <ul className="space-y-2.5 text-sm text-neutral-200">
               <li>
@@ -64,7 +65,7 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
                   onClick={() => onNavigate({ view: 'shop', category: 'All' })}
                   className="hover:underline underline-offset-4 cursor-pointer"
                 >
-                  Shop all
+                  {COPY.footer.exploreLinks.shopAll}
                 </button>
               </li>
               <li>
@@ -73,7 +74,7 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
                   onClick={() => onNavigate({ view: 'shop', category: 'All' })}
                   className="hover:underline underline-offset-4 cursor-pointer"
                 >
-                  Best sellers
+                  {COPY.footer.exploreLinks.bestSellers}
                 </button>
               </li>
               <li>
@@ -82,7 +83,7 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
                   onClick={() => onNavigate({ view: 'about' })}
                   className="hover:underline underline-offset-4 cursor-pointer"
                 >
-                  About us
+                  {COPY.footer.exploreLinks.aboutUs}
                 </button>
               </li>
             </ul>
@@ -91,18 +92,18 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
           {/* SUPPORT */}
           <div className="md:col-span-2">
             <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-400 mb-4">
-              SUPPORT
+              {COPY.footer.supportHeading}
             </p>
             <ul className="space-y-2.5 text-sm text-neutral-200">
               <li>
                 <button
                   type="button"
                   onClick={() =>
-                    onNavigate({ view: 'support', section: 'track' })
+                    onNavigate({ view: 'support', section: 'whatsapp' })
                   }
                   className="hover:underline underline-offset-4 cursor-pointer"
                 >
-                  Track an order
+                  {COPY.footer.supportLinks.orderWhatsapp}
                 </button>
               </li>
               <li>
@@ -113,7 +114,7 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
                   }
                   className="hover:underline underline-offset-4 cursor-pointer"
                 >
-                  Returns
+                  {COPY.footer.supportLinks.returns}
                 </button>
               </li>
               <li>
@@ -124,7 +125,7 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
                   }
                   className="hover:underline underline-offset-4 cursor-pointer"
                 >
-                  Contact
+                  {COPY.footer.supportLinks.contact}
                 </button>
               </li>
             </ul>
@@ -133,15 +134,15 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
           {/* UPDATES */}
           <div className="md:col-span-4">
             <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-400 mb-4">
-              UPDATES
+              {COPY.footer.updatesHeading}
             </p>
             <p className="text-sm text-neutral-300 mb-4">
-              Early access to seasonal drops and restock alerts.
+              {COPY.footer.updatesHelper}
             </p>
 
             {joined ? (
-              <p className="text-xs uppercase tracking-[0.14em] text-white py-2.5 border-b border-neutral-600">
-                Thanks, you&apos;re in
+              <p className="text-xs text-white py-2.5 border-b border-neutral-600">
+                {COPY.footer.joinedMessage}
               </p>
             ) : (
               <div>
@@ -150,7 +151,7 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
                   className="flex items-center border-b border-neutral-500 focus-within:border-white transition-colors"
                 >
                   <label htmlFor="footer-email" className="sr-only">
-                    Email address
+                    {COPY.footer.emailPlaceholder}
                   </label>
                   <input
                     id="footer-email"
@@ -161,7 +162,7 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
                       setEmail(e.target.value);
                       setErrorMsg(null);
                     }}
-                    placeholder="Email address"
+                    placeholder={COPY.footer.emailPlaceholder}
                     className="w-full min-h-[42px] bg-transparent text-sm text-white placeholder:text-neutral-500 focus:outline-none"
                   />
                   <button
@@ -169,7 +170,7 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
                     disabled={isSubmitting}
                     className="min-h-[42px] pl-4 text-[11px] uppercase tracking-[0.16em] text-white hover:opacity-70 cursor-pointer shrink-0 disabled:opacity-50"
                   >
-                    {isSubmitting ? '...' : 'JOIN'}
+                    {isSubmitting ? '...' : COPY.footer.joinButton}
                   </button>
                 </form>
                 {errorMsg && (
@@ -182,25 +183,8 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
 
         {/* Bottom Row */}
         <div className="mt-14 pt-6 border-t border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[11px] uppercase tracking-[0.14em] text-neutral-400">
-          <p>&copy; 2026 FAKE FRIENDS</p>
-          <div className="flex items-center gap-6">
-            <a
-              href="https://www.instagram.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              INSTAGRAM
-            </a>
-            <a
-              href="https://www.tiktok.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              TIKTOK
-            </a>
-          </div>
+          <p>{COPY.footer.copyright}</p>
+          <p>{COPY.footer.locationsBottom}</p>
         </div>
       </div>
     </footer>

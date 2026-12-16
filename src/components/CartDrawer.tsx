@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, MessageCircle, Minus, Plus, Trash2, X } from 'lucide-react';
+import { COPY } from '../../lib/copy';
 import { formatPrice } from '../../lib/products';
 import { createStoreOrder, StoreClient } from '../../lib/supabase';
 import { CartItem } from '../types/store';
@@ -76,7 +77,11 @@ export function CartDrawer({
     [items]
   );
 
-  const buildWhatsappMessage = (nameVal: string, phoneVal: string, addressVal: string) => {
+  const buildWhatsappMessage = (
+    nameVal: string,
+    phoneVal: string,
+    addressVal: string
+  ) => {
     const lines = items.map((item) => {
       const sizePart = item.variant ? ` (Size: ${item.variant.size})` : '';
       return `• ${item.quantity}x ${item.product.name}${sizePart} — ${formatPrice(
@@ -85,11 +90,12 @@ export function CartDrawer({
     });
 
     const parts = [
-      `Hello Fake Friends! Order from ${nameVal}:`,
+      COPY.cart.whatsappGreeting,
       '',
       ...lines,
       '',
       `Total: ${formatPrice(subtotal)} USD`,
+      `Name: ${nameVal}`,
       `Phone: ${phoneVal}`,
     ];
 
@@ -113,7 +119,7 @@ export function CartDrawer({
     const cleanAddress = address.trim();
 
     if (!cleanName || !cleanPhone) {
-      setValidationError('Please enter your name and phone number.');
+      setValidationError(COPY.cart.validationError);
       return;
     }
 
@@ -198,7 +204,7 @@ export function CartDrawer({
               id="cart-drawer-title"
               className="text-lg font-normal tracking-[-0.02em] text-[#111111]"
             >
-              Your bag
+              {COPY.cart.title}
             </h2>
             <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 tabular-nums">
               ({totalCount})
@@ -219,16 +225,15 @@ export function CartDrawer({
         <div className="flex-1 overflow-y-auto px-5 py-4 divide-y divide-neutral-200">
           {items.length === 0 ? (
             <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-center px-4">
-              <p className="text-lg font-normal text-[#111111]">Your bag is empty</p>
-              <p className="mt-1.5 text-sm text-neutral-500">
-                Add pieces from the collection to send your order via WhatsApp.
+              <p className="text-sm sm:text-base font-normal text-[#111111] max-w-xs leading-relaxed">
+                {COPY.cart.emptyMessage}
               </p>
               <button
                 type="button"
                 onClick={onClose}
                 className="mt-6 min-h-[44px] px-7 bg-[#111111] text-white text-[11px] uppercase tracking-[0.14em] cursor-pointer"
               >
-                CONTINUE SHOPPING
+                {COPY.cart.continueShopping}
               </button>
             </div>
           ) : (
@@ -324,7 +329,7 @@ export function CartDrawer({
                   htmlFor="bag-customer-name"
                   className="block text-[10px] uppercase tracking-[0.14em] text-neutral-500 mb-1"
                 >
-                  NAME *
+                  {COPY.cart.nameLabel}
                 </label>
                 <input
                   id="bag-customer-name"
@@ -335,7 +340,7 @@ export function CartDrawer({
                     setCustomerName(e.target.value);
                     setValidationError(null);
                   }}
-                  placeholder="Your full name"
+                  placeholder={COPY.cart.namePlaceholder}
                   className="w-full min-h-[40px] px-2.5 bg-white border border-neutral-300 text-sm text-[#111111] placeholder:text-neutral-400 focus:outline-none focus:border-[#111111]"
                 />
               </div>
@@ -345,7 +350,7 @@ export function CartDrawer({
                   htmlFor="bag-customer-phone"
                   className="block text-[10px] uppercase tracking-[0.14em] text-neutral-500 mb-1"
                 >
-                  PHONE *
+                  {COPY.cart.phoneLabel}
                 </label>
                 <input
                   id="bag-customer-phone"
@@ -356,7 +361,7 @@ export function CartDrawer({
                     setPhone(e.target.value);
                     setValidationError(null);
                   }}
-                  placeholder="+263 77 000 0000"
+                  placeholder={COPY.cart.phonePlaceholder}
                   className="w-full min-h-[40px] px-2.5 bg-white border border-neutral-300 text-sm text-[#111111] placeholder:text-neutral-400 focus:outline-none focus:border-[#111111]"
                 />
               </div>
@@ -367,14 +372,14 @@ export function CartDrawer({
                 htmlFor="bag-customer-address"
                 className="block text-[10px] uppercase tracking-[0.14em] text-neutral-500 mb-1"
               >
-                ADDRESS (OPTIONAL)
+                {COPY.cart.addressLabel}
               </label>
               <input
                 id="bag-customer-address"
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="Street, suburb, or city"
+                placeholder={COPY.cart.addressPlaceholder}
                 className="w-full min-h-[40px] px-2.5 bg-white border border-neutral-300 text-sm text-[#111111] placeholder:text-neutral-400 focus:outline-none focus:border-[#111111]"
               />
             </div>
@@ -387,7 +392,7 @@ export function CartDrawer({
 
             <div className="pt-1 flex items-baseline justify-between">
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500">
-                SUBTOTAL
+                {COPY.cart.subtotalLabel}
               </span>
               <span className="text-lg tabular-nums text-[#111111]">
                 {formatPrice(subtotal)}
@@ -401,20 +406,26 @@ export function CartDrawer({
             >
               <MessageCircle className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
               <span>
-                {isSubmitting ? 'OPENING WHATSAPP...' : 'CHECKOUT VIA WHATSAPP'}
+                {isSubmitting
+                  ? COPY.cart.submittingButton
+                  : COPY.cart.checkoutButton}
               </span>
             </button>
 
+            <p className="text-xs text-neutral-500 text-center">
+              {COPY.cart.checkoutHelper}
+            </p>
+
             {submittedWhatsappUrl && (
               <div className="border border-neutral-200 bg-neutral-50 px-3 py-2 text-xs text-neutral-700 flex items-center justify-between gap-2">
-                <span>Order logged. Continue in WhatsApp:</span>
+                <span>{COPY.cart.loggedNotice}</span>
                 <a
                   href={submittedWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[11px] uppercase tracking-[0.12em] text-[#111111] underline underline-offset-4 shrink-0"
                 >
-                  OPEN WHATSAPP
+                  {COPY.cart.openWhatsapp}
                 </a>
               </div>
             )}
@@ -428,12 +439,12 @@ export function CartDrawer({
                 {copied ? (
                   <>
                     <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>COPIED</span>
+                    <span>{COPY.cart.copied}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>COPY MESSAGE</span>
+                    <span>{COPY.cart.copyMessage}</span>
                   </>
                 )}
               </button>
@@ -443,7 +454,7 @@ export function CartDrawer({
                 onClick={onClearCart}
                 className="min-h-[36px] text-neutral-500 hover:text-[#111111] cursor-pointer"
               >
-                CLEAR BAG
+                {COPY.cart.clearBag}
               </button>
             </div>
           </form>

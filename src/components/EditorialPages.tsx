@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { COPY } from '../../lib/copy';
 import { AppPage } from '../types/store';
 
 const COMMUNITY_BANNER_URL =
-  '/src/assets/images/community_banner_1796895322793.jpg';
+  'https://nttbyorabgncamgvllhm.supabase.co/storage/v1/object/public/product-images/community_banner_crop.jpg';
 const COMMUNITY_LOOKBOOK_URL =
   '/src/assets/images/hero_fake_friends_1796894720035.jpg';
 
@@ -12,28 +12,24 @@ interface EditorialPageProps {
 }
 
 export function EditorialPages({ page, onNavigate }: EditorialPageProps) {
-  const [orderRef, setOrderRef] = useState('');
-  const [lookupResult, setLookupResult] = useState<string | null>(null);
-
   if (page.view === 'community') {
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <p className="text-[11px] uppercase tracking-[0.16em] text-neutral-500">
-          THE COMMUNITY
+          {COPY.editorial.community.eyebrow}
         </p>
         <h1 className="mt-2 text-4xl sm:text-5xl font-normal tracking-[-0.03em] text-[#111111]">
-          Harare &amp; Johannesburg
+          {COPY.editorial.community.title}
         </h1>
         <p className="mt-3 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
-          Documenting the artists, skaters, photographers, and everyday builders
-          shaping Southern African street culture. Keep going.
+          {COPY.editorial.community.body}
         </p>
 
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="border border-neutral-200 bg-[#F5F5F5] aspect-video overflow-hidden">
             <img
               src={COMMUNITY_BANNER_URL}
-              alt="Fake Friends community gathering in Harare"
+              alt={COPY.editorial.community.bannerAlt}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
@@ -41,7 +37,7 @@ export function EditorialPages({ page, onNavigate }: EditorialPageProps) {
           <div className="border border-neutral-200 bg-[#F5F5F5] aspect-video overflow-hidden">
             <img
               src={COMMUNITY_LOOKBOOK_URL}
-              alt="Fake Friends architectural lookbook"
+              alt={COPY.editorial.community.lookbookAlt}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
@@ -50,14 +46,14 @@ export function EditorialPages({ page, onNavigate }: EditorialPageProps) {
 
         <div className="mt-10 pt-8 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
           <p className="text-sm text-neutral-600">
-            Tag @fakefriends on Instagram and TikTok to be featured in Season 01 dispatches.
+            {COPY.editorial.community.footerPrompt}
           </p>
           <button
             type="button"
             onClick={() => onNavigate({ view: 'shop', category: 'All' })}
             className="min-h-[44px] px-7 bg-[#111111] text-white text-[11px] uppercase tracking-[0.14em] cursor-pointer"
           >
-            SHOP SEASON 01
+            {COPY.editorial.community.cta}
           </button>
         </div>
       </div>
@@ -68,124 +64,97 @@ export function EditorialPages({ page, onNavigate }: EditorialPageProps) {
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
         <p className="text-[11px] uppercase tracking-[0.16em] text-neutral-500">
-          ABOUT US
+          {COPY.editorial.about.eyebrow}
         </p>
         <h1 className="mt-2 text-4xl sm:text-5xl font-normal tracking-[-0.03em] text-[#111111]">
-          Next coming big thing.
+          {COPY.editorial.about.title}
         </h1>
 
         <div className="mt-8 pt-8 border-t border-neutral-200 space-y-6 text-base text-neutral-700 leading-relaxed">
-          <p>
-            Fake Friends is an independent Zimbabwean streetwear label operating
-            between Harare and Johannesburg. Founded on the principle of
-            uncompromised daily uniforms, we focus strictly on proportion,
-            weight, and durability.
-          </p>
-          <p>
-            Every capsule is produced in limited runs—ranging from 480gsm brushed
-            fleece tracksuits and enzyme-washed hoodies to 14oz duck canvas work
-            jackets and raw selvedge denim. No seasonal noise, just pieces built
-            to live in.
-          </p>
+          <p>{COPY.editorial.about.p1}</p>
+          <p>{COPY.editorial.about.p2}</p>
         </div>
 
         <div className="mt-10 pt-8 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="border border-neutral-200 p-5">
             <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-500">
-              ORIGINS
+              {COPY.editorial.about.originLabel}
             </p>
-            <p className="mt-2 text-lg text-[#111111]">Harare, Zimbabwe</p>
+            <p className="mt-2 text-lg text-[#111111]">
+              {COPY.editorial.about.originValue}
+            </p>
           </div>
           <div className="border border-neutral-200 p-5">
             <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-500">
-              REGIONAL HUB
+              {COPY.editorial.about.hubLabel}
             </p>
-            <p className="mt-2 text-lg text-[#111111]">Johannesburg, SA</p>
+            <p className="mt-2 text-lg text-[#111111]">
+              {COPY.editorial.about.hubValue}
+            </p>
           </div>
           <div className="border border-neutral-200 p-5">
             <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-500">
-              DISPATCH
+              {COPY.editorial.about.dispatchLabel}
             </p>
-            <p className="mt-2 text-lg text-[#111111]">1–3 Business Days</p>
+            <p className="mt-2 text-lg text-[#111111]">
+              {COPY.editorial.about.dispatchValue}
+            </p>
           </div>
         </div>
       </div>
     );
   }
 
-  const handleTrack = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!orderRef.trim()) return;
-    setLookupResult(
-      `Order reference ${orderRef.trim().toUpperCase()} is handled directly via our Harare & Johannesburg WhatsApp dispatch desk. Send this reference in WhatsApp for live courier updates.`
-    );
-  };
-
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
       <p className="text-[11px] uppercase tracking-[0.16em] text-neutral-500">
-        SUPPORT
+        {COPY.editorial.support.eyebrow}
       </p>
       <h1 className="mt-2 text-4xl sm:text-5xl font-normal tracking-[-0.03em] text-[#111111]">
-        Order &amp; customer support
+        {COPY.editorial.support.title}
       </h1>
 
       <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-neutral-200">
-        {/* Track an order */}
-        <div className="border border-neutral-200 p-6">
-          <p className="text-[11px] uppercase tracking-[0.14em] text-[#111111]">
-            TRACK AN ORDER
-          </p>
-          <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
-            Enter your WhatsApp confirmation code or phone number to check dispatch
-            protocol.
-          </p>
-
-          <form onSubmit={handleTrack} className="mt-4 space-y-3">
-            <input
-              type="text"
-              value={orderRef}
-              onChange={(e) => setOrderRef(e.target.value)}
-              placeholder="e.g. FF-1042"
-              className="w-full min-h-[42px] px-3 border border-neutral-300 text-sm text-[#111111] placeholder:text-neutral-400 focus:outline-none focus:border-[#111111]"
-            />
-            <button
-              type="submit"
-              className="w-full min-h-[42px] bg-[#111111] text-white text-[11px] uppercase tracking-[0.14em] cursor-pointer"
-            >
-              CHECK STATUS
-            </button>
-          </form>
-
-          {lookupResult && (
-            <p className="mt-4 text-xs text-neutral-700 leading-relaxed border-t border-neutral-200 pt-3">
-              {lookupResult}
+        {/* Order on WhatsApp */}
+        <div className="border border-neutral-200 p-6 flex flex-col justify-between">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.14em] text-[#111111]">
+              {COPY.editorial.support.whatsappTitle}
             </p>
-          )}
+            <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
+              {COPY.editorial.support.whatsappBody}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate({ view: 'shop', category: 'All' })}
+            className="mt-6 w-full min-h-[42px] bg-[#111111] text-white text-[11px] uppercase tracking-[0.14em] cursor-pointer"
+          >
+            {COPY.editorial.support.whatsappCta}
+          </button>
         </div>
 
         {/* Returns & Contact */}
         <div className="border border-neutral-200 p-6 space-y-6">
           <div>
             <p className="text-[11px] uppercase tracking-[0.14em] text-[#111111]">
-              RETURNS &amp; EXCHANGES
+              {COPY.editorial.support.returnsTitle}
             </p>
             <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
-              Unworn garments in original packaging with swing tags attached are
-              eligible for size exchange within 14 days of delivery in Zimbabwe or
-              South Africa.
+              {COPY.editorial.support.returnsBody}
             </p>
           </div>
 
           <div className="pt-5 border-t border-neutral-200">
             <p className="text-[11px] uppercase tracking-[0.14em] text-[#111111]">
-              DIRECT CONTACT
+              {COPY.editorial.support.contactTitle}
             </p>
             <p className="mt-2 text-sm text-neutral-700">
-              Email: support@fakefriends.co.zw
+              Email: {COPY.brand.supportEmail}
             </p>
             <p className="mt-1 text-sm text-neutral-700">
-              Hours: Mon–Sat, 09:00–17:00 CAT
+              {COPY.editorial.support.contactHours}
             </p>
           </div>
         </div>
