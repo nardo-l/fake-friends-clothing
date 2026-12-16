@@ -1,3 +1,6 @@
+export const COMMUNITY_URL =
+  'https://chat.whatsapp.com/H5soPe6se9t3JfTG74i7Fu?s=cl&p=a&iam=2';
+
 export const COPY = {
   meta: {
     title: 'Fake Friends | Streetwear from Bulawayo & Johannesburg',
@@ -28,8 +31,9 @@ export const COPY = {
     viewAll: 'VIEW ALL',
     communityEyebrow: 'THE COMMUNITY',
     communityHeading: 'Built across Bulawayo and Johannesburg.',
+    communitySubtitle: 'Drops, restocks and first dibs. Straight to WhatsApp.',
     communityImageAlt: 'Fake Friends community in Bulawayo',
-    communityCta: 'VIEW COMMUNITY',
+    communityCta: 'JOIN THE COMMUNITY',
     shopAllHeading: 'Shop all',
     noFeatured: 'No featured pieces are currently available.',
     noProducts:
@@ -104,6 +108,7 @@ export const COPY = {
       shopAll: 'Shop all',
       bestSellers: 'Best sellers',
       aboutUs: 'About us',
+      joinCommunity: 'Join the community',
     },
     supportHeading: 'SUPPORT',
     supportLinks: {

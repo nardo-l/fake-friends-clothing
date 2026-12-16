@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { COPY } from '../../lib/copy';
+import { COMMUNITY_URL, COPY } from '../../lib/copy';
 import type { StoreProduct, StoreVariant } from '../../lib/supabase';
 import { AppPage } from '../types/store';
 import { HeroBanner } from './HeroBanner';
@@ -116,13 +116,17 @@ export function HomePage({
           <h2 className="text-[clamp(22px,6vw,40px)] font-normal tracking-[-0.03em] leading-[1.05] text-white max-w-lg">
             {COPY.home.communityHeading}
           </h2>
-          <button
-            type="button"
-            onClick={() => onNavigate({ view: 'community' })}
-            className="mt-4 h-[44px] px-5 bg-white text-[#111111] border border-white text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-neutral-100 transition-colors cursor-pointer whitespace-nowrap"
+          <p className="mt-1.5 text-xs sm:text-sm text-white/90 leading-snug">
+            {COPY.home.communitySubtitle}
+          </p>
+          <a
+            href={COMMUNITY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 sm:mt-4 inline-flex items-center justify-center h-[44px] px-5 bg-white text-[#111111] border border-white text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-black hover:text-white transition-colors whitespace-nowrap"
           >
             {COPY.home.communityCta}
-          </button>
+          </a>
         </div>
       </section>
 

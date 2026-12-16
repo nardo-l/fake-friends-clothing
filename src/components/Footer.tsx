@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { COPY } from '../../lib/copy';
+import { COMMUNITY_URL, COPY } from '../../lib/copy';
 import { subscribeNewsletter } from '../../lib/supabase';
 import { AppPage } from '../types/store';
 
@@ -85,6 +85,16 @@ export function Footer({ clientId, onNavigate }: FooterProps) {
                 >
                   {COPY.footer.exploreLinks.aboutUs}
                 </button>
+              </li>
+              <li>
+                <a
+                  href={COMMUNITY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline underline-offset-4"
+                >
+                  {COPY.footer.exploreLinks.joinCommunity}
+                </a>
               </li>
             </ul>
           </div>
